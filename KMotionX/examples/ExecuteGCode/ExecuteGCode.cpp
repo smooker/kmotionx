@@ -189,7 +189,7 @@ int main(int argc, char *argv[])
 		if (CurrentLineNo > DisplayedLineNo)
 		{
 			DisplayedLineNo = CurrentLineNo;
-			// printf("Current Line = %d\n",CurrentLineNo);
+			printf("Current Line = %d\n",CurrentLineNo);
 		}
 		sleep(1);
 	}

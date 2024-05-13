@@ -44,7 +44,7 @@ CKMotionLocal::CKMotionLocal()
     if (ftruncate(fd, region_size) != 0){
       error_and_die("ftruncate");
     } else {
-      //log_info("Success");
+      log_info("Success");
     }
   }
 

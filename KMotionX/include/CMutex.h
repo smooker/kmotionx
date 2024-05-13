@@ -38,6 +38,7 @@ either expressed or implied, of the FreeBSD Project.
 #define CMUTEX_
 #include <mutex>
 #include <chrono>
+#include <string>
 
 typedef struct _securityAttr {
   uint32_t  nLength;
