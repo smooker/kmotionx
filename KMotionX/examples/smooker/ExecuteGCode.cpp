@@ -94,7 +94,8 @@ int main(int argc, char *argv[])
 
 	char tmp_path[MAX_PATH];
 
-	snprintf(tmp_path, MAX_PATH, "%s/../KMotionX/examples/ExecuteGCode/Stepper3Axis.c", rootDir);
+    //snprintf(tmp_path, MAX_PATH, "%s/../KMotionX/examples/smooker/thread1.c", rootDir);   //smooker
+    snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/thread1.c");
 	realpath(tmp_path, setup_cfile);
 
 	snprintf(tmp_path, MAX_PATH, "%s/../C Programs/BlinkKFLOP.c", rootDir);

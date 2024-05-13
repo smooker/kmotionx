@@ -14,6 +14,9 @@
 #include "CLOAD.h"
 #include "Elf.h"
 
+//smooker
+#include <CString.h>
+#include <CMutex.h>
 
 #ifndef _KMOTIONX
 extern CString MainPathDLL;
@@ -26,13 +29,13 @@ extern CString MainPathRoot;
 CKMotionDLL::CKMotionDLL(int boardid)
 { 
 	BoardID = boardid;
-	PipeOpen = false;
+    PipeOpen = false;
 	ServerMessDisplayed = false;
 	ErrMessageDisplayed = false;
 	ReadStatus = true;
-	PipeMutex = new CMutex(FALSE,"KMotionPipe",0);
+    PipeMutex = new CMutex(FALSE,"KMotionPipe",0);
 
-	ConsoleHandler = NULL;
+    ConsoleHandler = NULL;
 	ErrMsgHandlerW = NULL;
 	ErrMsgHandler = NULL;
 	use_tcp = false;
