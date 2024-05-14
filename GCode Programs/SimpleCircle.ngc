@@ -1,4 +1,4 @@
-G0 X0 Y0 Z0        (Rapid move to zero)
+G0 X0 Y0 Z0 F400        (Rapid move to zero)
 F400
 (BUF,SetBitBuf0)
 G2 X0 Y0.5 I0 J0.25  (2 revs CW circle with bit on)

@@ -153,6 +153,7 @@ int consoleCallback(const char *msg)
   printf("CONSOLE> %s", msg);
   return 0;
 }
+
 void errorCallback(const char *msg)
 {
   printf("ERROR> %s\n", msg);
@@ -163,6 +164,7 @@ void ctrlc_handler(int signal) {
     printf("\nCtrl+C received. Cleaning up and exiting.\n");
     cleanupAndExit(0);
 }
+
 void cleanup() {
     // Perform cleanup tasks here
     // Example: Closing files, freeing memory, etc.

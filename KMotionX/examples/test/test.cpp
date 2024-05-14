@@ -57,7 +57,7 @@ int main(int argc, char* argv[])
 
 	testStatus();
 	//testTypes(); //platform only
-	//testMovement();
+	testMovement();
 
 	testCompile();
 

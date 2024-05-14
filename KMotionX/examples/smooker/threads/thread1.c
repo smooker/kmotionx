@@ -1,22 +1,4 @@
 #include "KMotionDef.h"
-
-
-//RS232 FPGA Register Definitions
-
-#define RS232_STATUS 0xc1 // Status Reg Address
-#define RS232_DATA 0xc0 // 8 bit data read/write reg address
-#define RS232_DATA_READY 0x01 // Data ready to read status mask
-#define RS232_TRANSMIT_FULL 0x02// Transmit buffer full status mask
-
-#define RS232_BAUD_REG 0xc1 // Set Baud rate 8-bit divisor Reg Address
-#define RS232_BAUD_115200 ((16666666/115200/16)-1)// 8-bit divisor value to set 115200 baud
-#define RS232_BAUD_57600 ((16666666/57600/16)-1) // 8-bit divisor value to set 57600 baud
-#define RS232_BAUD_38400 ((16666666/38400/16)-1) // 8-bit divisor value to set 38400 baud
-#define RS232_BAUD_19200 ((16666666/19200/16)-1) // 8-bit divisor value to set 19200 baud
-#define RS232_BAUD_9600 ((16666666/9600/16)-1) // 8-bit divisor value to set 9600 baud
-#define RS232_BAUD_4800 ((16666666/4800/16)-1) // 8-bit divisor value to set 4800 baud
-
-
 // Defines axis 0, 1, 2 as simple step dir outputs
 // enables them
 // sets them as an xyz coordinate system for GCode
@@ -90,7 +72,7 @@ void ReceiveChar()
 
 int main() 
 {
-	printf("SmooReco 2024.01\n");
+	printf("SmooReco 2024.05\n");
 	
 	//RS 232 part
 	//FPGA(KAN_TRIG_REG)=2;	
@@ -108,12 +90,12 @@ int main()
 //		Delay_sec(0.5);
 //	}	
 	
-	PauseThread(2);	
-	PauseThread(3);	
-	PauseThread(4);	
-	PauseThread(5);	
-	PauseThread(6);	
-	PauseThread(7);	
+	//PauseThread(2);	
+	//PauseThread(3);	
+	//PauseThread(4);	
+	//PauseThread(5);	
+	//PauseThread(6);	
+	//PauseThread(7);	
 	
 	InitAux();
 	AddKonnect(0,&VirtualBits,VirtualBitsEx);	
@@ -149,8 +131,8 @@ int main()
 	ch0->MaxFollowingError=1000000000.000000;
 	ch0->StepperAmplitude=20.000000;
 	//smooker
-//	ch0->SoftLimitNeg=-1e+030;
-//	ch0->SoftLimitPos=1e+030;
+	ch0->SoftLimitNeg=-1e+030;
+	ch0->SoftLimitPos=1e+030;
 	ch0->BacklashMode=BACKLASH_LINEAR;	
 //	ch0->BacklashMode=BACKLASH_OFF;	
 	ch0->BacklashAmount=6;
@@ -205,8 +187,8 @@ int main()
 	ch1->MaxFollowingError=1000000000.000000;
 	ch1->StepperAmplitude=20.000000;
 	//smooker
-//	ch1->SoftLimitNeg=-1e+030;
-//	ch1->SoftLimitPos=1e+030;
+	ch1->SoftLimitNeg=-1e+030;
+	ch1->SoftLimitPos=1e+030;
 
 	ch1->iir[0].B0=1.000000;
 	ch1->iir[0].B1=0.000000;
@@ -225,7 +207,7 @@ int main()
 	ch1->iir[2].B2=0.000769;
 	ch1->iir[2].A1=1.920810;
 	ch1->iir[2].A2=-0.923885;
-    EnableAxisDest(1, ch1->Dest);
+  EnableAxisDest(1, ch1->Dest);
 
 	//Z
 	ch2->InputMode=NO_INPUT_MODE;
@@ -257,8 +239,8 @@ int main()
 	ch2->MaxFollowingError=1000000000.000000;
 	ch2->StepperAmplitude=20.000000;
 	//smooker
-//	ch2->SoftLimitNeg=-1e+030;
-//	ch2->SoftLimitPos=1e+030;
+	ch2->SoftLimitNeg=-1e+030;
+	ch2->SoftLimitPos=1e+030;
 
 	ch2->iir[0].B0=1.000000;
 	ch2->iir[0].B1=0.000000;
@@ -311,8 +293,8 @@ int main()
 	ch3->MaxFollowingError=1000000000.000000;
 	ch3->StepperAmplitude=20.000000;
 	//smooker
-//	ch3->SoftLimitNeg=-1e+030;
-//	ch3->SoftLimitPos=1e+030;
+	ch3->SoftLimitNeg=-1e+030;
+	ch3->SoftLimitPos=1e+030;
 
 	ch3->iir[0].B0=1.000000;
 	ch3->iir[0].B1=0.000000;
@@ -363,8 +345,8 @@ int main()
 	ch4->MaxFollowingError=1000000000.000000;
 	ch4->StepperAmplitude=20.000000;
 	//smooker
-//	ch4->SoftLimitNeg=-1e+030;
-//	ch4->SoftLimitPos=1e+030;
+	ch4->SoftLimitNeg=-1e+030;
+	ch4->SoftLimitPos=1e+030;
 
 	ch4->iir[0].B0=1.000000;
 	ch4->iir[0].B1=0.000000;
@@ -415,8 +397,8 @@ int main()
 	ch5->MaxFollowingError=1000000000.000000;
 	ch5->StepperAmplitude=20.000000;
 	//smooker
-//	ch5->SoftLimitNeg=-1e+030;
-//	ch5->SoftLimitPos=1e+030;
+	ch5->SoftLimitNeg=-1e+030;
+	ch5->SoftLimitPos=1e+030;
 	
 	ch5->iir[0].B0=1.000000;
 	ch5->iir[0].B1=0.000000;
@@ -467,8 +449,8 @@ int main()
 	ch6->MaxFollowingError=1000000000.000000;
 	ch6->StepperAmplitude=20.000000;
 	//smooker
-//	ch6->SoftLimitNeg=-1e+030;
-//	ch6->SoftLimitPos=1e+030;
+	ch6->SoftLimitNeg=-1e+030;
+	ch6->SoftLimitPos=1e+030;
 	ch6->BacklashMode=BACKLASH_LINEAR;	
 //	ch5->BacklashMode=BACKLASH_OFF;	
 	ch6->BacklashAmount=6;
@@ -561,12 +543,13 @@ int main()
     int prevestop=0;
     for (;;)  //loop forever
 	{
-		int nowestop = ReadBit(ESTOP_BIT);
+		int nowestop = ReadBit(ESTOP_BIT);	//fixme. debug only
+//		int nowestop = 1;
 		if (prevestop != nowestop) 
 			printf("E-STOP  %d:%d\n", nowestop, prevestop);		
 		WaitNextTimeSlice();
 		// if ESTOP present disable any enabled Axis ??
-		if (!nowestop && (nowestop != prevestop))
+		if (!nowestop && (nowestop != prevestop) )
 		{
 			dash();dot();pause();  
 			printf("DISABLE axis 0 to 5\n");

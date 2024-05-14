@@ -11,6 +11,7 @@
 #include "GCodeInterpreterX.h"
 #include <limits.h>
 #include <stdlib.h>
+#include <signal.h>
 
 /*
 #pragma pack(1)
@@ -84,9 +85,9 @@ int main(int argc, char *argv[])
 	char InFile[MAX_PATH];
 	char m4_cfile[MAX_PATH];
 	char setup_cfile[MAX_PATH];
-	char tool_file[MAX_PATH];
+//	char tool_file[MAX_PATH];
 	int setup_thread = 1;
-	int m4_thread = 3;
+	int m4_thread = 5;
 	char command[MAX_LINE];
 
 	char *rootDir;
@@ -94,18 +95,18 @@ int main(int argc, char *argv[])
 
 	char tmp_path[MAX_PATH];
 
-    //snprintf(tmp_path, MAX_PATH, "%s/../KMotionX/examples/smooker/thread1.c", rootDir);   //smooker
-    snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/thread1.c");
+  //snprintf(tmp_path, MAX_PATH, "%s/../KMotionX/examples/smooker/thread1.c", rootDir);   //smooker
+  snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/threads/thread1.c");
 	realpath(tmp_path, setup_cfile);
 
 	snprintf(tmp_path, MAX_PATH, "%s/../C Programs/BlinkKFLOP.c", rootDir);
 	realpath(tmp_path, m4_cfile);
 
-	snprintf(tmp_path, MAX_PATH, "%s/../KMotion/Data/Default.tbl", rootDir);
-	realpath(tmp_path, tool_file);
+//	snprintf(tmp_path, MAX_PATH, "%s/../KMotion/Data/Default.tbl", rootDir);
+//	realpath(tmp_path, tool_file);
 
-	// strcpy(setup_cfile,m4_cfile);
-	snprintf(tmp_path, MAX_PATH, "%s/../GCode Programs/SimpleCircle.ngc", rootDir);
+	//strcpy(setup_cfile,m4_cfile);
+	snprintf(tmp_path, MAX_PATH, "%s/../SimpleCircle.ngc", rootDir);
 	realpath(tmp_path, InFile);
 
 	CKMotionDLL *KM = new CKMotionDLL(0);
@@ -116,7 +117,7 @@ int main(int argc, char *argv[])
 	{
 
 		char errMsg[MAX_LINE];
-
+		
 		printf("Loading file %s to thread %d\n", setup_cfile, setup_thread);
 		if (KM->CompileAndLoadCoff(setup_cfile, setup_thread, errMsg, MAX_LINE))
 		{
@@ -139,30 +140,33 @@ int main(int argc, char *argv[])
 
 	MOTION_PARAMS *p = Interpreter->GetMotionParams();
 
+  //raise(SIGTRAP);
+
 	p->BreakAngle = 30;
-	p->MaxAccelX = 1;
-	p->MaxAccelY = 1;
-	p->MaxAccelZ = 1;
-	p->MaxAccelA = 1;
-	p->MaxAccelB = 1;
-	p->MaxAccelC = 1;
-	p->MaxVelX = 1;
-	p->MaxVelY = 1;
-	p->MaxVelZ = 1;
-	p->MaxVelA = 1;
-	p->MaxVelB = 1;
-	p->MaxVelC = 1;
-	p->CountsPerInchX = 100;
-	p->CountsPerInchY = 100;
-	p->CountsPerInchZ = 100;
-	p->CountsPerInchA = 100;
-	p->CountsPerInchB = 100;
-	p->CountsPerInchC = 100;
-	Interpreter->SetToolFile(tool_file);
+	p->MaxAccelX = 1000;
+	p->MaxAccelY = 1000;
+	p->MaxAccelZ = 1000;
+	p->MaxAccelA = 1000;
+	p->MaxAccelB = 1000;
+	p->MaxAccelC = 1000;
+	p->MaxVelX = 1000;
+	p->MaxVelY = 1000;
+	p->MaxVelZ = 1000;
+	p->MaxVelA = 1000;
+	p->MaxVelB = 1000;
+	p->MaxVelC = 1000;
+	p->CountsPerInchX = 1000;
+	p->CountsPerInchY = 1000;
+	p->CountsPerInchZ = 1000;
+	p->CountsPerInchA = 1000;
+	p->CountsPerInchB = 1000;
+	p->CountsPerInchC = 1000;
+	//Interpreter->SetToolFile(tool_file); //smooker
 	strcpy(Interpreter->SetupFile, "");
 
 	Finished = false;
 
+  //here smooker
 	Interpreter->SetUserCallback(UserCallback); // Set this to handle (USR,Message) Callbacks
 
 	Interpreter->SetUserMCodeCallback(UserMCodeCallback); // Set this to handle MCode Callbacks
@@ -170,6 +174,8 @@ int main(int argc, char *argv[])
 	// configure the Action for MCode 3 to do a Callback
 	Interpreter->McodeActions[3].Action = M_Action_Callback;
 	// configure the Action for MCode 105 to do a Callback
+
+  //smooker
 	Interpreter->McodeActions[MCODE_ACTIONS_M100_OFFSET + 5].Action = M_Action_Callback;
 
 	// configure the Action for MCode 4to execute a program in thread 3
@@ -177,7 +183,7 @@ int main(int argc, char *argv[])
 	Interpreter->McodeActions[4].dParams[0] = m4_thread;
 	strcpy(Interpreter->McodeActions[4].String, m4_cfile);
 
-	// CM->m_Simulate = true;
+	CM->m_Simulate = false;
 	//  Execute the GCode!
 	printf("Interpreting file %s\n", InFile);
 	Interpreter->Interpret(BoardType, InFile, 0, -1, true, StatusCallback, CompleteCallback);
@@ -187,6 +193,7 @@ int main(int argc, char *argv[])
 	DisplayedLineNo = 0;
 	while (!Finished)
 	{
+	  printf("here smooker\n");
 		if (CurrentLineNo > DisplayedLineNo)
 		{
 			DisplayedLineNo = CurrentLineNo;

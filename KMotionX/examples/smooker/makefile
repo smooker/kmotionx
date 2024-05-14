@@ -1,6 +1,7 @@
 include $(BUILD_ROOT)/config.mak
 W_FLAGS+=-Wno-overloaded-virtual
 W_FLAGS+=-Wno-unknown-pragmas
+W_FLAGS+=-g
 
 SOURCES=ExecuteGCode.cpp
 IDIR+=$(BUILD_ROOT)/KMotionDLL
