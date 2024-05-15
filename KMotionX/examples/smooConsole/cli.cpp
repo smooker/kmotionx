@@ -55,15 +55,38 @@ void sendCommand(char* str)
 	  //if strlen
 }
 
+
+void homing()
+{
+  char setup_cfile[MAX_PATH];
+  char tmp_path[MAX_PATH];
+	int homing_thread = 4;
+  char errMsg[MAX_LINE];
+  char str[100];
+
+  snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/threads/thread4.c");
+  realpath(tmp_path, setup_cfile);
+
+   printf("Loading file %s to thread %d\n", setup_cfile, homing_thread);
+  if (KM->CompileAndLoadCoff(setup_cfile, homing_thread, errMsg, MAX_LINE))
+  {
+      printf("Loading file %s to thread %d failed.\n%s\nExiting.\n", setup_cfile, homing_thread, errMsg);
+      exit(1);
+  }
+  else {
+      snprintf(str, 100, "Execute%d\n", homing_thread);
+      //KM->WriteLine(command);
+			sendCommand(str);
+  }
+}
+
 int main(int argc, char *argv[])
 {
-
     // Install Ctrl+C signal handler
     if (signal(SIGINT, ctrlc_handler) == SIG_ERR) {
         perror("Error setting up signal handler");
         return 1;
     }
-
 
     int fd;
     if(argc < 2) {
@@ -81,8 +104,7 @@ int main(int argc, char *argv[])
   KM->ListLocations(&locations, list);
   printf("locations %d locid %d\n", locations, list[0]);
 
-
-//
+	//load thread1
   char setup_cfile[MAX_PATH];
   char tmp_path[MAX_PATH];
   snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/threads/thread1.c");
@@ -102,6 +124,8 @@ int main(int argc, char *argv[])
       //KM->WriteLine(command);
 			sendCommand(str);
   }
+
+//  usleep(1000000);
 
   char response[MAX_LINE];
   if (KM->CheckKMotionVersion())
@@ -193,6 +217,10 @@ int main(int argc, char *argv[])
 				} else if (ev.code == 57 && ( ev.value == 2 || ev.value == 1) ) {
 					strcpy(str, "STOPIMMEDIATE0\n");
 					sendCommand(str);
+				} else if (ev.code == 59 && ( ev.value == 1) ) {   //F1_KEY
+					//strcpy(str, "STOPIMMEDIATE0\n");
+					//sendCommand(str);
+					homing();
 				}
 
 				//common case

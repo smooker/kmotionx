@@ -99,37 +99,19 @@ int doAxisHome(int chAx, int bitIn)
 
 int main()
 {
-	int flags = persist.UserData[5];  // Mach3 flags bit0=X, bit1=Y, Bit2=Z, etc...
-//	flags = 1;
-	printf("Mach3 Home Call, flags = %d\n",flags); 	
+	printf("Home Call, flags = %d\n",0); 	
 	
-//	StartThread(1);	//does not return
 	Delay_sec(0.5);
 	
-	if ( (flags & (1 << 0)) > 0 ) {
-		printf("Home Call X, flags = %d\n",flags);
-		doAxisHome(0, XBIT);
-	}
-	if ( (flags & (1 << 1)) > 0 ) {
-		printf("Home Call Y, flags = %d\n",flags);
-		doAxisHome(1, YBIT);
-	}
-	if ( (flags & (1 << 2)) > 0 ) {
-		printf("Home Call Z, flags = %d\n",flags);
-		doAxisHome(2, ZBIT);
-	}
-	if ( (flags & (1 << 3)) > 0 ) {
-		printf("Home Call A, flags = %d\n",flags);
-		doAxisHome(3, ABIT);
-	}
-	if ( (flags & (1 << 4)) > 0 ) {
-		printf("Home Call B, flags = %d\n",flags);
-		doAxisHome(4, BBIT);
-	}
-	if ( (flags & (1 << 5)) > 0 ) {
-		printf("Home Call C, flags = %d\n",flags);
-		doAxisHome(5, CBIT);
-	}
+	doAxisHome(5, CBIT);
+	doAxisHome(2, ZBIT);
+
+	doAxisHome(3, ABIT);
+	doAxisHome(4, BBIT);
+
+	doAxisHome(0, XBIT);
+	doAxisHome(1, YBIT);
+
 	Delay_sec(0.5);	
 	return 0;
 }
