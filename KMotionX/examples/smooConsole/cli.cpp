@@ -18,7 +18,6 @@ void ctrlc_handler(int signal);
 void cleanup();
 void cleanupAndExit(int exitcode);
 
-
 void sendCommand(char* str)
 {
     printf("sendCommand: %s\n", str);
@@ -88,12 +87,17 @@ int main(int argc, char *argv[])
         return 1;
     }
 
+	  int cnt = 0;
+
     int fd;
     if(argc < 2) {
         printf("usage: %s <device>\n", argv[0]);
         return 1;
     }
     fd = open(argv[1], O_RDONLY);
+		int flags = fcntl(fd, F_GETFL, 0);
+		fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+
     struct input_event ev;
 
   char str[100];
@@ -274,6 +278,27 @@ int main(int argc, char *argv[])
 				}
 }
 
+		cnt++;
+	  if ( (cnt % 130) == 0 ) {
+				strcpy(str, "DEST0\r");
+				sendCommand(str);
+				strcpy(str, "DEST6\r");
+				sendCommand(str);
+
+				strcpy(str, "DEST1\r");
+				sendCommand(str);
+				strcpy(str, "DEST2\r");
+				sendCommand(str);
+				strcpy(str, "DEST3\r");
+				sendCommand(str);
+				strcpy(str, "DEST4\r");
+				sendCommand(str);
+				strcpy(str, "DEST5\r");
+				sendCommand(str);
+
+				usleep(10000);
+	  }
+
     //printf(": %s\n", response);
     if (strncmp(str, "exit", 4) == 0)
     {
@@ -288,6 +313,7 @@ int main(int argc, char *argv[])
     }
 
 	  //sendCommand(str);
+		usleep(10000);
 
   }
   //disconnect before exiting

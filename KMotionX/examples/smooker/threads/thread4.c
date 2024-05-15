@@ -71,6 +71,9 @@ int doAxisHome(int chAx, int bitIn)
 		chan[chAx].SoftLimitNeg=-0.15;
 		chan[chAx].SoftLimitPos=855000.0;		
 		EnableAxisDest(chAx,0);
+		chan[6].SoftLimitNeg=-0.15;
+		chan[6].SoftLimitPos=855000.0;		
+		EnableAxisDest(6,0);
 	}else if (chAx == 2) {				//Z
 		chan[chAx].SoftLimitNeg=-56000.0;
 		chan[chAx].SoftLimitPos=0.0;

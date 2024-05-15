@@ -131,8 +131,8 @@ int main()
 	ch0->MaxFollowingError=1000000000.000000;
 	ch0->StepperAmplitude=20.000000;
 	//smooker
-	ch0->SoftLimitNeg=-1e+030;
-	ch0->SoftLimitPos=1e+030;
+//	ch0->SoftLimitNeg=-1e+030;
+//	ch0->SoftLimitPos=1e+030;
 	ch0->BacklashMode=BACKLASH_LINEAR;	
 //	ch0->BacklashMode=BACKLASH_OFF;	
 	ch0->BacklashAmount=6;
@@ -187,8 +187,8 @@ int main()
 	ch1->MaxFollowingError=1000000000.000000;
 	ch1->StepperAmplitude=20.000000;
 	//smooker
-	ch1->SoftLimitNeg=-1e+030;
-	ch1->SoftLimitPos=1e+030;
+//	ch1->SoftLimitNeg=-1e+030;
+//	ch1->SoftLimitPos=1e+030;
 
 	ch1->iir[0].B0=1.000000;
 	ch1->iir[0].B1=0.000000;
@@ -239,8 +239,8 @@ int main()
 	ch2->MaxFollowingError=1000000000.000000;
 	ch2->StepperAmplitude=20.000000;
 	//smooker
-	ch2->SoftLimitNeg=-1e+030;
-	ch2->SoftLimitPos=1e+030;
+//	ch2->SoftLimitNeg=-1e+030;
+//	ch2->SoftLimitPos=1e+030;
 
 	ch2->iir[0].B0=1.000000;
 	ch2->iir[0].B1=0.000000;
@@ -293,8 +293,8 @@ int main()
 	ch3->MaxFollowingError=1000000000.000000;
 	ch3->StepperAmplitude=20.000000;
 	//smooker
-	ch3->SoftLimitNeg=-1e+030;
-	ch3->SoftLimitPos=1e+030;
+//	ch3->SoftLimitNeg=-1e+030;
+//	ch3->SoftLimitPos=1e+030;
 
 	ch3->iir[0].B0=1.000000;
 	ch3->iir[0].B1=0.000000;
@@ -345,8 +345,8 @@ int main()
 	ch4->MaxFollowingError=1000000000.000000;
 	ch4->StepperAmplitude=20.000000;
 	//smooker
-	ch4->SoftLimitNeg=-1e+030;
-	ch4->SoftLimitPos=1e+030;
+//	ch4->SoftLimitNeg=-1e+030;
+//	ch4->SoftLimitPos=1e+030;
 
 	ch4->iir[0].B0=1.000000;
 	ch4->iir[0].B1=0.000000;
@@ -397,8 +397,8 @@ int main()
 	ch5->MaxFollowingError=1000000000.000000;
 	ch5->StepperAmplitude=20.000000;
 	//smooker
-	ch5->SoftLimitNeg=-1e+030;
-	ch5->SoftLimitPos=1e+030;
+//	ch5->SoftLimitNeg=-1e+030;
+//	ch5->SoftLimitPos=1e+030;
 	
 	ch5->iir[0].B0=1.000000;
 	ch5->iir[0].B1=0.000000;
@@ -449,8 +449,8 @@ int main()
 	ch6->MaxFollowingError=1000000000.000000;
 	ch6->StepperAmplitude=20.000000;
 	//smooker
-	ch6->SoftLimitNeg=-1e+030;
-	ch6->SoftLimitPos=1e+030;
+//	ch6->SoftLimitNeg=-1e+030;
+//	ch6->SoftLimitPos=1e+030;
 	ch6->BacklashMode=BACKLASH_LINEAR;	
 //	ch5->BacklashMode=BACKLASH_OFF;	
 	ch6->BacklashAmount=6;
