@@ -5,7 +5,7 @@
 #include <CMutex.h>
 #include "KMotionDLL.h" // KMOtion DLL Header
 #include <linux/input.h>
-
+//#include <KMotionDef.h>
 
 #define MAX_PATH 256
 
@@ -52,6 +52,31 @@ void sendCommand(char* str)
       }
     }
 	  //if strlen
+}
+
+void ledproc()
+{
+  char setup_cfile[MAX_PATH];
+  char tmp_path[MAX_PATH];
+	int homing_thread = 3;
+  char errMsg[MAX_LINE];
+  char str[100];
+
+  snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/threads/thread3.c");
+  realpath(tmp_path, setup_cfile);
+
+   printf("Loading file %s to thread %d\n", setup_cfile, homing_thread);
+  if (KM->CompileAndLoadCoff(setup_cfile, homing_thread, errMsg, MAX_LINE))
+  {
+      printf("Loading file %s to thread %d failed.\n%s\nExiting.\n", setup_cfile, homing_thread, errMsg);
+      exit(1);
+  }
+  else {
+      //snprintf(str, 100, "Execute%d\n", homing_thread);
+      //KM->WriteLine(command);
+			//sendCommand(str);
+			printf("Loading file %s to thread %d COMPLETE!\n", setup_cfile, homing_thread);
+  }
 }
 
 
@@ -101,6 +126,7 @@ int main(int argc, char *argv[])
     struct input_event ev;
 
   char str[100];
+  bool shiftDown = false;
 
   KM = new CKMotionDLL(0); // create as board 0
   int locations;
@@ -129,7 +155,8 @@ int main(int argc, char *argv[])
 			sendCommand(str);
   }
 
-//  usleep(1000000);
+  usleep(1000000);
+	ledproc();
 
   char response[MAX_LINE];
   if (KM->CheckKMotionVersion())
@@ -182,49 +209,76 @@ int main(int argc, char *argv[])
 
     if(ev.type == 1) {
         printf("key %i state %i\n", ev.code, ev.value);
-				if (ev.code == 103 && ( ev.value == 2 || ev.value == 1) ) {
-					strcpy(str, "jog1=30000\n");
-					sendCommand(str);
-				} else if (ev.code == 108 && ( ev.value == 2 || ev.value == 1) ) {
-					strcpy(str, "jog1=-30000\n");
-					sendCommand(str);
-				} else if (ev.code == 105 && ( ev.value == 2 || ev.value == 1) ) {
-					strcpy(str, "jog0=-30000\n");
-					sendCommand(str);
-				} else if (ev.code == 106 && ( ev.value == 2 || ev.value == 1) ) {
-					strcpy(str, "jog0=30000\n");
-					sendCommand(str);
-				} else if (ev.code == 104 && ( ev.value == 2 || ev.value == 1) ) {
-					strcpy(str, "jog2=3000\n");
-					sendCommand(str);
-				} else if (ev.code == 109 && ( ev.value == 2 || ev.value == 1) ) {
-					strcpy(str, "jog2=-3000\n");
-					sendCommand(str);
-				} else if (ev.code == 102 && ( ev.value == 2 || ev.value == 1) ) {
+				if (ev.code == 103 && ( ev.value == 2 || ev.value == 1) ) {		//Y UP ARROW
+							int speed = 0;
+							if (shiftDown) { speed = 300; } else {speed = 30000; }
+							sprintf(str, "jog1=%d\n", speed);
+							//strcpy(str, "jog1=30000\n");
+							sendCommand(str);
+				} else if (ev.code == 108 && ( ev.value == 2 || ev.value == 1) ) {  //Y DOWN ARROW
+							int speed = 0;
+							if (shiftDown) { speed = -300; } else {speed = -30000; }
+							sprintf(str, "jog1=%d\n", speed);
+							//strcpy(str, "jog1=-30000\n");
+							sendCommand(str);
+				} else if (ev.code == 105 && ( ev.value == 2 || ev.value == 1) ) {  //X LEFT ARROW
+							int speed = 0;
+							if (shiftDown) { speed = -300; } else {speed = -30000; }
+							sprintf(str, "jog0=%d\n", speed);
+						  //strcpy(str, "jog0=-30000\n");
+							sendCommand(str);
+				} else if (ev.code == 106 && ( ev.value == 2 || ev.value == 1) ) {   //X RIGHT ARROW
+							int speed = 0;
+							if (shiftDown) { speed = 300; } else {speed = 30000; }
+							sprintf(str, "jog0=%d\n", speed);
+							//strcpy(str, "jog0=30000\n");
+							sendCommand(str);
+				} else if (ev.code == 104 && ( ev.value == 2 || ev.value == 1) ) {   //Z PGUP/DN
+							int speed = 0;
+							if (shiftDown) { speed = 300; } else {speed = 3000; }
+							sprintf(str, "jog2=%d\n", speed);
+							//strcpy(str, "jog2=3000\n");
+							sendCommand(str);
+				} else if (ev.code == 109 && ( ev.value == 2 || ev.value == 1) ) {   //Z PGUP/DN
+							int speed = 0;
+							if (shiftDown) { speed = -300; } else {speed = -3000; }
+							sprintf(str, "jog2=%d\n", speed);
+							//strcpy(str, "jog2=-3000\n");
+							sendCommand(str);
+				} else if (ev.code == 102 && ( ev.value == 2 || ev.value == 1) ) {  //C HOME/END
 					strcpy(str, "jog5=3000\n");
 					sendCommand(str);
-				} else if (ev.code == 107 && ( ev.value == 2 || ev.value == 1) ) {
+				} else if (ev.code == 107 && ( ev.value == 2 || ev.value == 1) ) {  //C HOME/END
 					strcpy(str, "jog5=-3000\n");
 					sendCommand(str);
-				} else if (ev.code == 72 && ( ev.value == 2 || ev.value == 1) ) {
+				} else if (ev.code == 72 && ( ev.value == 2 || ev.value == 1) ) {   //A NUMPAD 8 
 					strcpy(str, "jog3=30000\n");
 					sendCommand(str);
-				} else if (ev.code == 80 && ( ev.value == 2 || ev.value == 1) ) {
+				} else if (ev.code == 80 && ( ev.value == 2 || ev.value == 1) ) {   //A NUMPAD 2
 					strcpy(str, "jog3=-30000\n");
 					sendCommand(str);
-				} else if (ev.code == 77 && ( ev.value == 2 || ev.value == 1) ) {
+				} else if (ev.code == 77 && ( ev.value == 2 || ev.value == 1) ) {   //B NUMPAD 6
 					strcpy(str, "jog4=30000\n");
 					sendCommand(str);
-				} else if (ev.code == 75 && ( ev.value == 2 || ev.value == 1) ) {
+				} else if (ev.code == 75 && ( ev.value == 2 || ev.value == 1) ) {   //B NUMPAD 4
 					strcpy(str, "jog4=-30000\n");
 					sendCommand(str);
-				} else if (ev.code == 57 && ( ev.value == 2 || ev.value == 1) ) {
+				} else if (ev.code == 57 && ( ev.value == 2 || ev.value == 1) ) {   //SPACE
 					strcpy(str, "STOPIMMEDIATE0\n");
 					sendCommand(str);
 				} else if (ev.code == 59 && ( ev.value == 1) ) {   //F1_KEY
 					//strcpy(str, "STOPIMMEDIATE0\n");
 					//sendCommand(str);
 					homing();
+				} else if (ev.code == 60 && ( ev.value == 1) ) {   //F2_KEY LED
+					strcpy(str,"SetPersistHex 0 55");
+					sendCommand(str);
+					strcpy(str,"SetPersistHex 1 5");
+					sendCommand(str);
+					strcpy(str, "EXECUTE3\n");
+					sendCommand(str);
+				} else if ( (ev.code == 42 | ev.code == 54 ) && ( ev.value == 1) ) {   //SHIFT_KEY
+				  shiftDown=true;
 				}
 
 				//common case
@@ -275,6 +329,9 @@ int main(int argc, char *argv[])
 			  else if ( ev.code == 77 && ev.value == 0) {
 					strcpy(str, "jog4=0\n");
 					sendCommand(str);
+				}
+				else if ( (ev.code == 42 | ev.code == 54 ) && ( ev.value == 0) ) {   //SHIFT_KEY
+				  shiftDown=false;
 				}
 }
 

@@ -90,16 +90,17 @@ int main()
 //		Delay_sec(0.5);
 //	}	
 	
-	//PauseThread(2);	
-	//PauseThread(3);	
-	//PauseThread(4);	
-	//PauseThread(5);	
-	//PauseThread(6);	
-	//PauseThread(7);	
+	PauseThread(2);	
+	PauseThread(3);	
+	PauseThread(4);	
+	PauseThread(5);	
+	PauseThread(6);	
+	PauseThread(7);
+	
+	ClearBit(63);		//prevantive led off	
 	
 	InitAux();
 	AddKonnect(0,&VirtualBits,VirtualBitsEx);	
-	
 	
 	//XMaster
 	ch0->InputMode=NO_INPUT_MODE;

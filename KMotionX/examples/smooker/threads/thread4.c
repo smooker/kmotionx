@@ -11,10 +11,18 @@
 int doAxisHome(int chAx, int bitIn)
 {
 	int exit = 0;
-//	ch0->SoftLimitNeg=-1e+030;
-//	ch0->SoftLimitPos=1e+030;
+  DisableAxis(chAx);
 	chan[chAx].SoftLimitNeg=-1e+030;
 	chan[chAx].SoftLimitPos=1e+030;	
+  EnableAxis(chAx);
+
+  if (chAx == 0) {
+		DisableAxis(6);
+    ch6->MasterAxis=0;  //0 meaning X axis
+		chan[6].SoftLimitNeg=-1e+030;
+		chan[6].SoftLimitPos=1e+030;
+    EnableAxis(6);
+  }
 	int incr = 50;
 	
 	if (chAx == 0) {		//X
@@ -70,10 +78,10 @@ int doAxisHome(int chAx, int bitIn)
 	} else if (chAx == 0) {				//X
 		chan[chAx].SoftLimitNeg=-0.15;
 		chan[chAx].SoftLimitPos=855000.0;		
-		EnableAxisDest(chAx,0);
-		chan[6].SoftLimitNeg=-0.15;
+		EnableAxisDest(chAx,0);			//MASTER
+		chan[6].SoftLimitNeg=-0.95;
 		chan[6].SoftLimitPos=855000.0;		
-		EnableAxisDest(6,0);
+		EnableAxisDest(6,0);				//SLAVE
 	}else if (chAx == 2) {				//Z
 		chan[chAx].SoftLimitNeg=-56000.0;
 		chan[chAx].SoftLimitPos=0.0;
@@ -106,13 +114,14 @@ int main()
 	
 	Delay_sec(0.5);
 	
-	doAxisHome(5, CBIT);
-	doAxisHome(2, ZBIT);
+	//doAxisHome(5, CBIT);
+	//doAxisHome(2, ZBIT);
 
-	doAxisHome(3, ABIT);
-	doAxisHome(4, BBIT);
+	//doAxisHome(3, ABIT);
+	//doAxisHome(4, BBIT);
 
-	doAxisHome(0, XBIT);
+  //doAxisHome(6, XBIT);
+  doAxisHome(0, XBIT);
 	doAxisHome(1, YBIT);
 
 	Delay_sec(0.5);	

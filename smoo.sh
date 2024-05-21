@@ -1,2 +1,4 @@
 #!/bin/bash
-./bin/smooconsole /dev/input/event2
+reset
+./bin/KMotionServer -reset
+./bin/smooconsole /dev/input/event16

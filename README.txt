@@ -24,4 +24,5 @@ May  9 08:27:55 rekombi su[520]: pam_unix(su:session): session closed for user r
 
 
 
-
+v4l2-ctl -d /dev/video0 --verbose --set-fmt-video=width=1920,height=1080,pixelformat=MJPG
+mpv -v --demuxer-lavf-format=video4linux2 --demuxer-lavf-o=input_format=mjpeg --profile=low-latency --untimed --no-border  av://v4l2:/dev/video0
