@@ -117,4 +117,4 @@ ipch/
 *.binlog
 
 # Local History for Visual Studio
-.localhistory/
+.localhistory/.gdb_history

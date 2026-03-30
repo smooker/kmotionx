@@ -13,6 +13,10 @@
 #define YBIT 1025
 #define XBIT 1024
 
+
+int lockedZ = 0;
+int lockedC = 0;
+
 int checkSwitch(int bitIn)
 {
 	return ReadBit(bitIn);
@@ -134,10 +138,10 @@ int main()
 	//smooker
 //	ch0->SoftLimitNeg=-1e+030;
 //	ch0->SoftLimitPos=1e+030;
-	ch0->BacklashMode=BACKLASH_LINEAR;	
-//	ch0->BacklashMode=BACKLASH_OFF;	
-	ch0->BacklashAmount=6;
-	ch0->BacklashRate=200;
+//	ch0->BacklashMode=BACKLASH_LINEAR;	//smooker
+	ch0->BacklashMode=BACKLASH_OFF;	
+//	ch0->BacklashAmount=5;						  //smooker was 6
+//	ch0->BacklashRate=300;							//smooker
 
 	ch0->iir[0].B0=1.000000;
 	ch0->iir[0].B1=0.000000;
@@ -190,6 +194,10 @@ int main()
 	//smooker
 //	ch1->SoftLimitNeg=-1e+030;
 //	ch1->SoftLimitPos=1e+030;
+//        ch1->BacklashMode=BACKLASH_LINEAR;      
+      ch1->BacklashMode=BACKLASH_OFF; 
+//        ch1->BacklashAmount=11;                                                  //smooker was 6
+//        ch1->BacklashRate=300; 
 
 	ch1->iir[0].B0=1.000000;
 	ch1->iir[0].B1=0.000000;
@@ -398,8 +406,8 @@ int main()
 	ch5->MaxFollowingError=1000000000.000000;
 	ch5->StepperAmplitude=20.000000;
 	//smooker
-//	ch5->SoftLimitNeg=-1e+030;
-//	ch5->SoftLimitPos=1e+030;
+	ch5->SoftLimitNeg=-1e+030;
+	ch5->SoftLimitPos=1e+030;
 	
 	ch5->iir[0].B0=1.000000;
 	ch5->iir[0].B1=0.000000;
@@ -452,10 +460,10 @@ int main()
 	//smooker
 //	ch6->SoftLimitNeg=-1e+030;
 //	ch6->SoftLimitPos=1e+030;
-	ch6->BacklashMode=BACKLASH_LINEAR;	
-//	ch5->BacklashMode=BACKLASH_OFF;	
-	ch6->BacklashAmount=6;
-	ch6->BacklashRate=200;
+//	ch6->BacklashMode=BACKLASH_LINEAR;	
+	ch6->BacklashMode=BACKLASH_OFF;	
+//	ch6->BacklashAmount=5;							//smooker was 6
+//	ch6->BacklashRate=300;
 
 	ch6->iir[0].B0=1.000000;
 	ch6->iir[0].B1=0.000000;
@@ -597,8 +605,51 @@ int main()
 		{
 			dot();dot();pause();
 		}
-		
-		//Delay_sec(0.1);
+	
+		//here smooker limits for C and Z
+	  if ( (ch2->Dest) < -56000 ) {
+			if (lockedZ == 0) {
+				dot();
+				DisableAxis(0);
+			  DisableAxis(1);
+				DisableAxis(6);
+				lockedZ = 1;
+				printf("LOCKED ZC1!\n");
+			}
+    }
+		if ( (ch2->Dest) >= -56000 )  {
+		  if ( (lockedZ == 1) & (ch5->Dest >= -20000) ) {
+				dash();
+				EnableAxisDest(0, ch0->Dest);
+				EnableAxisDest(1, ch1->Dest);
+				EnableAxisDest(6, ch6->Dest);
+				lockedZ = 0;
+				printf("LOCKED ZC2!\n");
+			}
+		}
+
+		//here smooker limits for C and Z
+	  if ( (ch5->Dest) < -20000 ) {
+			if (lockedC == 0) {
+				dot();
+				DisableAxis(0);
+			  DisableAxis(1);
+			  DisableAxis(6);	
+				lockedC = 1;
+				printf("LOCKED ZC3!\n");
+			}
+    }
+
+		if ( (ch5->Dest) >= -20000 )  {
+		  if ( (lockedC == 1) & (ch2->Dest >= -20000) ) {
+				dash();
+				EnableAxisDest(0, ch0->Dest);
+				EnableAxisDest(1, ch1->Dest);
+				EnableAxisDest(6, ch6->Dest);
+				lockedC = 0;
+				printf("LOCKED ZC4!\n");
+			}
+		}
 	}
 	
 	ThreadDone();

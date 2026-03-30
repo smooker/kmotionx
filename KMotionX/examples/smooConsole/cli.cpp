@@ -62,7 +62,7 @@ void ledproc()
   char errMsg[MAX_LINE];
   char str[100];
 
-  snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/threads/thread3.c");
+  snprintf(tmp_path, MAX_PATH, "./KMotionX/examples/smooker/threads/thread3.c");
   realpath(tmp_path, setup_cfile);
 
    printf("Loading file %s to thread %d\n", setup_cfile, homing_thread);
@@ -88,7 +88,7 @@ void homing()
   char errMsg[MAX_LINE];
   char str[100];
 
-  snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/threads/thread4.c");
+  snprintf(tmp_path, MAX_PATH, "./KMotionX/examples/smooker/threads/thread4.c");
   realpath(tmp_path, setup_cfile);
 
    printf("Loading file %s to thread %d\n", setup_cfile, homing_thread);
@@ -137,7 +137,7 @@ int main(int argc, char *argv[])
 	//load thread1
   char setup_cfile[MAX_PATH];
   char tmp_path[MAX_PATH];
-  snprintf(tmp_path, MAX_PATH, "/home/smooker/src/KMotionX/KMotionX/examples/smooker/threads/thread1.c");
+  snprintf(tmp_path, MAX_PATH, "./KMotionX/examples/smooker/threads/thread1.c");
   realpath(tmp_path, setup_cfile);
 
   char errMsg[MAX_LINE];
@@ -252,10 +252,10 @@ int main(int argc, char *argv[])
 					strcpy(str, "jog5=-3000\n");
 					sendCommand(str);
 				} else if (ev.code == 72 && ( ev.value == 2 || ev.value == 1) ) {   //A NUMPAD 8 
-					strcpy(str, "jog3=30000\n");
+					strcpy(str, "jog3=-30000\n");
 					sendCommand(str);
 				} else if (ev.code == 80 && ( ev.value == 2 || ev.value == 1) ) {   //A NUMPAD 2
-					strcpy(str, "jog3=-30000\n");
+					strcpy(str, "jog3=30000\n");
 					sendCommand(str);
 				} else if (ev.code == 77 && ( ev.value == 2 || ev.value == 1) ) {   //B NUMPAD 6
 					strcpy(str, "jog4=30000\n");
@@ -273,7 +273,7 @@ int main(int argc, char *argv[])
 				} else if (ev.code == 60 && ( ev.value == 1) ) {   //F2_KEY LED
 					strcpy(str,"SetPersistHex 0 55");
 					sendCommand(str);
-					strcpy(str,"SetPersistHex 1 5");
+					strcpy(str,"SetPersistHex 1 20");
 					sendCommand(str);
 					strcpy(str, "EXECUTE3\n");
 					sendCommand(str);
